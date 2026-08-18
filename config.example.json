@@ -1,0 +1,10 @@
+{
+  "output_dir": "raw_exports",
+  "provider_api_keys": {
+    "ieee": "",
+    "springer": "",
+    "semantic_scholar": "",
+    "crossref": ""
+  },
+  "crossref_mailto": "researcher@example.edu"
+}

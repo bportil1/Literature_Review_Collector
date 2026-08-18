@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research Search</title>
+<style>
+:root{--bg:#f5f6f8;--panel:#fff;--border:#d8dee8;--text:#20242a;--muted:#657080;--accent:#315f96;--soft:#eef3f8;--warn:#9a6200}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}header{background:#fff;border-bottom:1px solid var(--border);padding:20px 26px}h1{margin:0 0 5px;font-size:25px}.sub{color:var(--muted)}main{padding:22px 26px;max-width:1200px;margin:auto}.tabs{display:flex;gap:7px;margin-bottom:14px}.tabs button{border:1px solid var(--border);border-radius:8px;padding:8px 13px;background:#fff;cursor:pointer}.tabs .active{background:var(--accent);color:#fff;border-color:var(--accent)}.view{display:none}.view.active{display:block}.card{background:#fff;border:1px solid var(--border);border-radius:12px;padding:18px;margin-bottom:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.full{grid-column:1/-1}label{display:block;font-size:.87em;font-weight:600;margin-bottom:5px}input,select,textarea,button{font:inherit;border:1px solid #b7c0ce;border-radius:8px;padding:9px 10px;background:#fff}input,select,textarea{width:100%}textarea{min-height:110px;resize:vertical}.source-groups{display:grid;grid-template-columns:1fr 1fr;gap:12px}.source-box{border:1px solid var(--border);border-radius:9px;padding:11px;background:#fbfcfe}.source-box h3{margin:0 0 8px;font-size:14px}.source-list{display:grid;gap:6px}.source-option{display:flex;gap:8px;align-items:center;padding:7px;border-radius:7px}.source-option:hover{background:var(--soft)}.source-option input{width:auto}.badge{font-size:11px;padding:2px 6px;border-radius:999px;background:#edf1f6;color:var(--muted);margin-left:auto}.actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.primary{background:var(--accent);color:#fff;border-color:var(--accent);cursor:pointer}.secondary{cursor:pointer}.notice{border-left:4px solid var(--warn);background:#fff8e8;padding:10px 12px;border-radius:6px;color:#694600}.placeholder{padding:35px;text-align:center;color:var(--muted);border:1px dashed #cbd2dc;border-radius:10px;background:#fbfcfe}.statusline{font-size:.9em;color:var(--muted);margin-top:10px}.progress{height:10px;background:#e5e9ef;border-radius:999px;overflow:hidden;margin-top:10px}.progress>div{height:100%;background:var(--accent);width:0}.results-wrap{overflow:auto}.results-table{width:100%;border-collapse:collapse;font-size:.9em}.results-table th,.results-table td{border-bottom:1px solid var(--border);padding:8px;text-align:left;vertical-align:top}.results-table th{position:sticky;top:0;background:#fbfcfe}.result-title{min-width:280px}.result-authors{min-width:220px}.result-abstract{min-width:360px;max-width:560px}.hidden{display:none!important}.manual-panel{margin-top:14px;border-top:1px solid var(--border);padding-top:14px}.manual-help{font-size:.9em;color:var(--muted);margin-bottom:12px}.dedupe-note{margin-top:8px;color:var(--muted);font-size:.88em}
+.history-list{display:grid;gap:10px}
+.history-item{border:1px solid var(--border);border-radius:9px;padding:12px;background:#fbfcfe}
+.history-head{display:flex;gap:10px;align-items:flex-start}
+.history-title{font-weight:700;flex:1}
+.history-meta{font-size:.85em;color:var(--muted);margin-top:4px}
+.history-query{margin:8px 0;white-space:pre-wrap;font-family:monospace;font-size:.88em;background:#fff;border:1px solid #e3e7ed;border-radius:6px;padding:8px}
+.history-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.history-actions button{cursor:pointer;padding:6px 9px;font-size:.86em}
+.builder{margin-top:14px;border-top:1px solid var(--border);padding-top:14px}
+.builder-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.builder-head h3{margin:0;flex:1}
+.builder-clause{display:grid;grid-template-columns:90px 120px 1fr 110px 90px 80px 36px;gap:7px;align-items:center;margin-bottom:7px}
+.builder-clause input[type=checkbox]{width:auto}
+.builder-preview{white-space:pre-wrap;font-family:monospace;font-size:.88em;border:1px solid var(--border);background:#fbfcfe;padding:10px;border-radius:8px;margin-top:9px}
+.builder-warnings{font-size:.85em;color:#7b5400;margin-top:7px}
+@media(max-width:900px){.builder-clause{grid-template-columns:1fr 1fr}.builder-clause .term{grid-column:1/-1}}@media(max-width:760px){.grid,.source-groups{grid-template-columns:1fr}.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><h1>Research Search</h1><div class="sub">Standalone literature acquisition companion</div></header>
+<main>
+<div class="tabs"><button class="active" data-view="search">Search</button><button data-view="results">Results</button><button data-view="history">History</button></div>
+<section id="search" class="view active">
+  <div class="card">
+    <div class="source-groups">
+      <div class="source-box"><h3>Automated sources</h3><div id="automatedSources" class="source-list"></div></div>
+      <div class="source-box"><h3>Manual supplementary sources</h3><div id="manualSources" class="source-list"></div></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="grid">
+      <div class="full"><label for="query">Search query</label><textarea id="query" placeholder="Enter the exact literature query to submit to the selected source..."></textarea></div>
+      <div><label for="yearFrom">Year from</label><input id="yearFrom" type="number" min="1800" max="2100" placeholder="e.g. 2018"></div>
+      <div><label for="yearTo">Year to</label><input id="yearTo" type="number" min="1800" max="2100" placeholder="e.g. 2026"></div>
+      <div><label for="maxResults">Maximum results</label><input id="maxResults" type="number" min="1" value="1000"></div>
+      <div><label for="outputName">Output label</label><input id="outputName" type="text" placeholder="interactive_ml"></div>
+    </div>
+    <div id="queryBuilderPanel" class="builder">
+      <div class="builder-head"><h3>Structured Query Builder</h3><button class="secondary" type="button" onclick="addBuilderClause()">Add Clause</button><button class="secondary" type="button" onclick="clearBuilder()">Use Raw Query</button></div>
+      <div class="manual-help">Build the logical search once. Field scope is translated where the selected provider supports it; unsupported field scopes are shown as warnings rather than silently changed.</div>
+      <div id="builderClauses"></div>
+      <div class="actions"><button class="secondary" type="button" onclick="compileBuilder()">Generate Provider Query</button></div>
+      <div id="builderPreview" class="builder-preview hidden"></div>
+      <div id="builderWarnings" class="builder-warnings"></div>
+    </div>
+    <div id="automatedActions" class="actions"><button class="secondary" onclick="previewSearch()">Preview Search</button><button id="cancelButton" class="secondary hidden" onclick="cancelSearch()">Cancel</button><button id="runButton" class="primary" onclick="runSearch()">Run Search</button></div>
+    <div id="manualPanel" class="manual-panel hidden">
+      <div class="manual-help">Run the search manually in the selected source, then capture the source entry and import its exported metadata here. No website scraping is performed.</div>
+      <div class="grid">
+        <div class="full"><label for="manualSearchUrl">Search results URL (optional)</label><input id="manualSearchUrl" type="url" placeholder="https://..."></div>
+        <div><label for="manualSearchDate">Search date</label><input id="manualSearchDate" type="date"></div>
+        <div><label for="manualFile">Metadata export</label><input id="manualFile" type="file" accept=".csv,.tsv,.txt,.bib,.bibtex,.ris,.enw,.nbib,text/csv,text/plain"></div>
+        <div class="full"><label for="manualNotes">Source-entry notes (optional)</label><textarea id="manualNotes" placeholder="Database filters, export notes, result-count notes, or anything needed to reproduce this manual search..."></textarea></div>
+      </div>
+      <div class="dedupe-note">Import deduplication: exact DOI first; otherwise normalized title + publication year.</div>
+      <div class="actions"><button id="manualImportButton" class="primary" onclick="importManualExport()">Import Metadata Export</button></div>
+    </div>
+    <div id="searchStatus" class="statusline"></div><div id="progress" class="progress hidden"><div id="progressBar"></div></div>
+  </div>
+  <div class="notice">Automated retrieval is available for OpenAlex, IEEE Xplore, Springer Nature, Semantic Scholar, and Crossref. Google Scholar and ACM use manual export/import acquisition.</div>
+</section>
+<section id="results" class="view"><div class="card"><h2>Results</h2><div id="resultSummary" class="statusline">No completed search yet.</div><div id="resultOutput" class="statusline"></div></div><div class="card"><div id="resultsHost" class="placeholder">Run an OpenAlex search to preview retrieved records.</div></div></section>
+<section id="history" class="view"><div class="card"><div style="display:flex;align-items:center;gap:10px"><h2 style="flex:1">Search History</h2><button class="secondary" onclick="loadHistory()">Refresh</button></div><div id="historyHost" class="placeholder">Loading saved searches...</div></div></section>
+</main>
+<script>
+let providers={automated:[],manual:[]};let activeJobId="";let lastResult=null;let builderActive=false;
+function E(s){return String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')}
+async function loadProviders(){const r=await fetch('/api/providers');providers=await r.json();renderProviders()}
+function renderProviders(){for(const mode of ['automated','manual']){const host=document.getElementById(mode+'Sources');host.innerHTML=providers[mode].map((p,i)=>`<label class="source-option"><input type="radio" name="source" value="${E(p.id)}" data-mode="${mode}" ${mode==='automated'&&i===0?'checked':''} onchange="sourceChanged()"><span>${E(p.name)}</span><span class="badge">${mode==='automated'?(p.enabled?'live':'planned'):'manual import'}</span></label>`).join('')}sourceChanged()}
+function selectedSource(){return document.querySelector('input[name=source]:checked')?.value||''}
+function searchPayload(){return {provider_id:selectedSource(),query:document.getElementById('query').value.trim(),query_builder:builderActive?builderPayload():{},year_from:document.getElementById('yearFrom').value||null,year_to:document.getElementById('yearTo').value||null,max_results:Number(document.getElementById('maxResults').value||1000),output_label:document.getElementById('outputName').value.trim()}}
+function selectedMode(){return document.querySelector('input[name=source]:checked')?.dataset.mode||'automated'}
+function sourceChanged(){const manual=selectedMode()==='manual';document.getElementById('manualPanel').classList.toggle('hidden',!manual);document.getElementById('automatedActions').classList.toggle('hidden',manual);document.getElementById('queryBuilderPanel').classList.toggle('hidden',manual);document.getElementById('maxResults').disabled=manual;if(manual&&!document.getElementById('manualSearchDate').value)document.getElementById('manualSearchDate').value=new Date().toISOString().slice(0,10);if(!manual&&builderActive)compileBuilder()}
+
+function builderPayload(){
+ return {clauses:[...document.querySelectorAll('.builder-clause')].map((row,index)=>({
+   join:index===0?'AND':row.querySelector('.join').value,
+   field:row.querySelector('.field').value,
+   text:row.querySelector('.term').value.trim(),
+   priority:row.querySelector('.priority').value,
+   exact:row.querySelector('.exact').checked,
+   exclude:row.querySelector('.exclude').checked
+ })).filter(x=>x.text)}
+}
+function addBuilderClause(data={}){
+ const host=document.getElementById('builderClauses'),row=document.createElement('div');row.className='builder-clause';
+ row.innerHTML=`<select class="join" title="Relationship"><option>AND</option><option>OR</option></select><select class="field"><option value="any">Any field</option><option value="title">Title</option><option value="abstract">Abstract</option><option value="keywords">Keywords</option><option value="author">Author</option><option value="venue">Venue</option></select><input class="term" placeholder="keyword or phrase"><select class="priority"><option value="high">High priority</option><option value="medium" selected>Medium</option><option value="low">Low</option></select><label><input class="exact" type="checkbox"> Exact</label><label><input class="exclude" type="checkbox"> NOT</label><button class="secondary" type="button" onclick="this.parentElement.remove();builderActive=document.querySelectorAll('.builder-clause').length>0">×</button>`;
+ host.appendChild(row);
+ row.querySelector('.join').value=data.join||'AND';row.querySelector('.field').value=data.field||'any';row.querySelector('.term').value=data.text||'';row.querySelector('.priority').value=data.priority||'medium';row.querySelector('.exact').checked=!!data.exact;row.querySelector('.exclude').checked=!!data.exclude;
+ builderActive=true
+}
+function clearBuilder(){document.getElementById('builderClauses').innerHTML='';document.getElementById('builderPreview').classList.add('hidden');document.getElementById('builderWarnings').innerText='';builderActive=false}
+async function compileBuilder(){
+ const status=document.getElementById('builderWarnings'),preview=document.getElementById('builderPreview');
+ try{
+   const payload=builderPayload();if(!payload.clauses.length)throw new Error('Add at least one query clause.');
+   const d=await jsonRequest('/api/query-builder/compile',{method:'POST',body:JSON.stringify({provider_id:selectedSource(),query_builder:payload})});
+   builderActive=true;document.getElementById('query').value=d.query;preview.classList.remove('hidden');preview.innerText=`Generated query:\n${d.query}\n\nProvider parameters:\n${JSON.stringify(d.provider_parameters||{},null,2)}`;status.innerText=(d.warnings||[]).join(' | ')
+ }catch(e){status.innerText=e.message}
+}
+function restoreBuilder(builder){
+ clearBuilder();const clauses=builder?.clauses||[];for(const clause of clauses)addBuilderClause(clause);builderActive=clauses.length>0;if(builderActive)compileBuilder()
+}
+async function importManualExport(){const host=document.getElementById('searchStatus'),file=document.getElementById('manualFile').files[0];if(!file){host.innerText='Choose a metadata export file.';return}const fd=new FormData();const payload=searchPayload();for(const [k,v] of Object.entries(payload)){if(v!==null&&v!==undefined)fd.append(k,String(v))}fd.append('search_url',document.getElementById('manualSearchUrl').value.trim());fd.append('search_date',document.getElementById('manualSearchDate').value);fd.append('notes',document.getElementById('manualNotes').value.trim());fd.append('file',file);host.innerText='Importing and deduplicating metadata...';document.getElementById('manualImportButton').disabled=true;try{const r=await fetch('/api/manual/import',{method:'POST',body:fd});const d=await r.json();if(!r.ok)throw new Error(d.error||'Import failed');lastResult=d;host.innerText=d.message;renderResults(d);showView('results')}catch(e){host.innerText=e.message}finally{document.getElementById('manualImportButton').disabled=false}}
+
+async function jsonRequest(url,options={}){const r=await fetch(url,{headers:{'Content-Type':'application/json'},...options});const d=await r.json();if(!r.ok)throw new Error(d.error||'Request failed');return d}
+async function previewSearch(){const host=document.getElementById('searchStatus');host.innerText='Validating search...';try{const d=await jsonRequest('/api/search/preview',{method:'POST',body:JSON.stringify(searchPayload())});const warnings=(d.warnings||[]).join(' | ');host.innerText=`Ready: ${d.provider.name}. Planned CSV: ${d.planned_output.csv}${warnings?' | '+warnings:''}`}catch(e){host.innerText=e.message}}
+async function runSearch(){const host=document.getElementById('searchStatus');host.innerText='Starting literature search...';setRunning(true);try{const d=await jsonRequest('/api/search/start',{method:'POST',body:JSON.stringify(searchPayload())});activeJobId=d.job_id;pollJob(d.job_id)}catch(e){host.innerText=e.message;setRunning(false)}}
+function setRunning(running){document.getElementById('runButton').disabled=running;document.getElementById('cancelButton').classList.toggle('hidden',!running);document.getElementById('progress').classList.toggle('hidden',!running);if(!running)document.getElementById('progressBar').style.width='0%'}
+async function cancelSearch(){if(!activeJobId)return;try{await jsonRequest(`/api/jobs/${activeJobId}/cancel`,{method:'POST',body:'{}'});document.getElementById('searchStatus').innerText='Cancellation requested...'}catch(e){document.getElementById('searchStatus').innerText=e.message}}
+async function pollJob(id){const host=document.getElementById('searchStatus');while(true){const j=await jsonRequest(`/api/jobs/${id}`);host.innerText=`${j.message} ${j.total?`(${j.current}/${j.total})`:''}`;const pct=j.total?Math.min(100,Math.round((j.current/j.total)*100)):0;document.getElementById('progressBar').style.width=pct+'%';if(j.status==='done'){lastResult=j.result;host.innerText=j.result.message;renderResults(j.result);setRunning(false);activeJobId='';showView('results');break}if(j.status==='error'){host.innerText=j.error||'Job failed';setRunning(false);activeJobId='';break}if(j.status==='cancelled'){lastResult=j.result||null;host.innerText=j.result?.message||'Cancelled';if(j.result?.output){renderResults(j.result);loadHistory()}setRunning(false);activeJobId='';break}await new Promise(r=>setTimeout(r,350))}}
+function renderResults(result){const summary=document.getElementById('resultSummary'),out=document.getElementById('resultOutput'),host=document.getElementById('resultsHost');const dedupe=result.manual_acquisition?` | ${result.records_imported||0} imported, ${result.duplicates_removed||0} duplicates removed`:'';summary.innerText=`${result.provider_name||result.provider}: ${result.records_retrieved||0} records retained${result.total_available!=null?` of ${result.total_available} available`:''}${dedupe}.`;out.innerText=result.output?`Raw CSV: ${result.output.csv} | Manifest: ${result.output.manifest}`:'';const records=result.preview_records||[];if(!records.length){host.className='placeholder';host.innerText='No records returned.';return}host.className='results-wrap';host.innerHTML=`<table class="results-table"><thead><tr><th>Title</th><th>Year</th><th>Authors</th><th>Source</th><th>DOI</th><th>Abstract</th></tr></thead><tbody>${records.map(r=>`<tr><td class="result-title">${E(r.Title)}</td><td>${E(r.PublicationYear)}</td><td class="result-authors">${E(r.Authors)}</td><td>${E(r.Source)}</td><td>${E(r.DOI)}</td><td class="result-abstract">${E(r.Abstract)}</td></tr>`).join('')}</tbody></table>`}
+
+async function loadHistory(){
+ const host=document.getElementById('historyHost');
+ host.className='placeholder';host.innerText='Loading saved searches...';
+ try{
+   const d=await jsonRequest('/api/history');
+   const items=d.history||[];
+   if(!items.length){host.className='placeholder';host.innerText='No saved searches yet.';return}
+   host.className='history-list';
+   host.innerHTML=items.map(item=>{
+     const mode=item.acquisition_mode==='manual_export_import'?'manual import':'automated';const runStatus=item.status||'complete';
+     const years=[item.year_from,item.year_to].filter(x=>x!==null&&x!==undefined&&x!=='').join('–');
+     return `<div class="history-item"><div class="history-head"><div class="history-title">${E(item.provider_name||item.provider_id)}</div><span class="badge">${E(mode)}</span><span class="badge">${E(runStatus)}</span></div><div class="history-meta">${E(item.retrieved_at||'')} · ${E(String(item.records_retrieved||0))} records${years?` · ${E(years)}`:''}</div><div class="history-query">${E(item.query||'')}</div><div class="history-meta">CSV: ${E(item.csv_path||'missing')}</div><div class="history-actions"><button onclick="reopenHistory('${item.id}')">Reopen Results</button><button onclick="repeatHistory('${item.id}')">Repeat Search</button><button ${item.csv_exists?'':'disabled'} onclick="openHistoryCsv('${item.id}')">Open CSV</button></div></div>`
+   }).join('');
+ }catch(e){host.className='placeholder';host.innerText=e.message}
+}
+async function reopenHistory(id){
+ try{
+   const d=await jsonRequest(`/api/history/${id}/results`);
+   lastResult=d;renderResults(d);showView('results')
+ }catch(e){alert(e.message)}
+}
+function selectProviderById(providerId){
+ const radio=document.querySelector(`input[name=source][value="${CSS.escape(providerId)}"]`);
+ if(radio){radio.checked=true;sourceChanged()}
+}
+function restoreSearchForm(payload){
+ selectProviderById(payload.provider_id||'');
+ document.getElementById('query').value=payload.query||'';
+ if(payload.query_builder&&payload.query_builder.clauses)restoreBuilder(payload.query_builder);else clearBuilder();
+ document.getElementById('yearFrom').value=payload.year_from??'';
+ document.getElementById('yearTo').value=payload.year_to??'';
+ if(payload.max_results)document.getElementById('maxResults').value=payload.max_results;
+ document.getElementById('outputName').value=payload.output_label||'';
+}
+async function repeatHistory(id){
+ const host=document.getElementById('searchStatus');
+ try{
+   const d=await jsonRequest(`/api/history/${id}/repeat`,{method:'POST',body:'{}'});
+   if(d.manual){
+     restoreSearchForm(d.source_entry||{});
+     document.getElementById('manualSearchUrl').value=d.source_entry?.search_url||'';
+     document.getElementById('manualSearchDate').value=d.source_entry?.search_date||'';
+     document.getElementById('manualNotes').value=d.source_entry?.notes||'';
+     host.innerText=d.message||'Manual source parameters restored.';
+     showView('search');
+     return;
+   }
+   restoreSearchForm(d.request||{});
+   activeJobId=d.job_id;setRunning(true);showView('search');host.innerText='Repeating saved search...';pollJob(d.job_id)
+ }catch(e){alert(e.message)}
+}
+async function openHistoryCsv(id){
+ try{
+   const d=await jsonRequest(`/api/history/${id}/open-csv`,{method:'POST',body:'{}'});
+   document.getElementById('searchStatus').innerText=`Opened ${d.path}`
+ }catch(e){alert(e.message)}
+}
+function showView(id){document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.view===id));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id))}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{showView(b.dataset.view);if(b.dataset.view==='history')loadHistory()});
+loadProviders();loadHistory();addBuilderClause();
+</script>
+</body></html>
