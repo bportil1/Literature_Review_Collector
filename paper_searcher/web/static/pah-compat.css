@@ -1,0 +1,75 @@
+/* PAH visual identity adapter for Research Search. */
+:root {
+  color-scheme: light;
+  --bg: var(--pah-page);
+  --panel: var(--pah-surface);
+  --border: var(--pah-border);
+  --text: var(--pah-text);
+  --muted: var(--pah-muted);
+  --accent: var(--pah-blue-600);
+  --soft: #e7f2f8;
+  --warn: #966d12;
+}
+body.pah-module { background: var(--pah-page); color: var(--pah-text); }
+body.pah-module > header {
+  padding: 9px 14px;
+  background: linear-gradient(180deg, var(--pah-navy-800), var(--pah-navy-900));
+  color: #fff;
+  border-bottom: 2px solid var(--pah-sky-300);
+}
+body.pah-module > header h1 { color: #fff; font-size: 18px; letter-spacing: .035em; text-transform: uppercase; }
+body.pah-module > header .sub { color: rgb(255 255 255 / .70); }
+main { max-width: 1400px; padding: 12px 14px; }
+.tabs.pah-tool-nav { margin: 0 0 10px; }
+.pah-tool-nav > button {
+  min-height: 33px;
+  padding: 6px 11px;
+  background: transparent;
+  color: var(--pah-muted);
+  border: 0;
+  border-right: 1px solid var(--pah-border);
+  border-radius: 0;
+  box-shadow: none;
+}
+.pah-tool-nav > button.active {
+  background: #fff;
+  color: var(--pah-navy-900);
+  box-shadow: inset 0 -3px var(--pah-sky-300);
+}
+.card,
+.source-box,
+.history-item,
+.builder-preview,
+.placeholder { border-radius: var(--pah-radius-sm); box-shadow: var(--pah-shadow-sm); }
+.card { padding: 12px; margin-bottom: 10px; }
+.source-box { background: var(--pah-surface-2); padding: 9px; }
+.source-box h3,
+.builder-head h3 {
+  color: var(--pah-navy-900);
+  font-size: 10px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.source-option { border-radius: var(--pah-radius-xs); }
+.badge { border-radius: var(--pah-radius-xs); }
+.notice { border-radius: var(--pah-radius-sm); }
+.results-table { background: #fff; }
+.results-table th {
+  background: var(--pah-navy-900);
+  color: #fff;
+  border-color: var(--pah-navy-950);
+  font-size: 10px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.results-table td { border-color: #d6dfe5; }
+.results-table tbody tr:nth-child(even) { background: #edf6fb; }
+.results-table tbody tr:hover { background: #dceef8; }
+.history-query,
+.builder-preview { background: var(--pah-editor); color: #d7dee8; border-color: #303946; }
+.progress { border-radius: var(--pah-radius-xs); }
+.progress > div { background: var(--pah-teal-600); }
+@media (max-width: 760px) {
+  main { padding-inline: 8px; }
+  .tabs.pah-tool-nav { overflow-x: auto; }
+}
