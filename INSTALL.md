@@ -57,7 +57,9 @@ For example, set `LRC_OUTPUT_DIR=/path/to/your/search-results` before launching.
 
 Research Search is a standalone companion service. Research Paper Repository Manager may start a Research Search window and use exported bibliographic results, but the uploaded version has **no discoverable `pah.runtimes` adapter or `process_launch_spec()` hook**. Consequently, a generic PAH multi-instance launch cannot be promised for this version.
 
-The standalone launcher uses port `8770`. If another instance is already running there, avoid overlapping fixed-port launches; isolate the processes and their output directories using explicit deployment configuration before expecting safe parallel operation. PAH does not own the searcher's provider logic or outputs.
+The standalone launcher uses `127.0.0.1:8770` and serves `/research-search`. If another instance is already running there, avoid overlapping fixed-port launches; isolate the processes and their output directories using explicit deployment configuration before expecting safe parallel operation. PAH does not own the searcher's provider logic or outputs.
+
+**Reference Manager compatibility:** its current Research Search launcher still looks for a *nested* `modules/paper_searcher/run.py` in the Reference Manager repository if port `8770` is not already open. It does not discover this standalone checkout by package entry point or sibling directory. Launch Literature Review Collector from its own checkout using `python run.py` and visit `http://127.0.0.1:8770/research-search` directly. The older Reference Manager launcher may recognize an existing service listening at that address; it does not validate which application owns the port. Do not run the obsolete recursive-submodule instruction from its error message.
 
 ## Local testing and troubleshooting
 
